@@ -1,0 +1,336 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<title>Mi corazón es tuyo ❤️</title>
+
+<style>
+body{
+    margin:0;
+    height:100vh;
+    overflow:hidden;
+    background: linear-gradient(180deg,#ff2f6d,#ff9a9e);
+    font-family: 'Arial', sans-serif;
+}
+
+.scene{
+    position:relative;
+    width:100%;
+    height:100%;
+}
+
+.floating-heart{
+    position:absolute;
+    bottom:-50px;
+    font-size:22px;
+    animation: floatUp 10s linear infinite;
+    opacity:.8;
+}
+
+@keyframes floatUp{
+    from{ transform:translateY(0) scale(1); opacity:0; }
+    20%{ opacity:1; }
+    to{ transform:translateY(-120vh) scale(1.5); opacity:0; }
+}
+
+.word{
+    position:absolute;
+    color:white;
+    font-size:20px;
+    font-weight:700;
+    text-align:center;
+    animation: floatWords 12s linear infinite;
+    text-shadow: 0 2px 10px rgba(0,0,0,0.6);
+    white-space: nowrap;
+}
+
+@keyframes floatWords{
+    from{ transform:translateY(100vh); opacity:0; }
+    to{ transform:translateY(-120vh); opacity:1; }
+}
+
+.center{
+    position:absolute;
+    top:50%;
+    left:50%;
+    transform:translate(-50%,-50%);
+    text-align:center;
+}
+
+.heart-svg{
+    width:450px;
+    height:400px;
+    display:block;
+    margin:auto;
+    filter: drop-shadow(0 0 25px rgba(255,255,255,0.6));
+}
+
+.slide{
+    opacity:0;
+    animation: slide 12s infinite;
+}
+
+.slide:nth-child(1){ animation-delay:0s; }
+.slide:nth-child(2){ animation-delay:4s; }
+.slide:nth-child(3){ animation-delay:8s; }
+
+@keyframes slide{
+    0%{opacity:0;}
+    10%{opacity:1;}
+    30%{opacity:1;}
+    40%{opacity:0;}
+    100%{opacity:0;}
+}
+
+.btn-carta{
+    margin-top:25px;
+    padding:15px 35px;
+    font-size:20px;
+    background:white;
+    color:#ff2f6d;
+    border:none;
+    border-radius:50px;
+    cursor:pointer;
+    font-weight:bold;
+    box-shadow:0 0 25px rgba(255,255,255,.7);
+    transition:.25s;
+}
+
+.btn-carta:hover{
+    transform:scale(1.1);
+}
+
+.carta{
+    position:fixed;
+    top:0;
+    left:0;
+    width:100%;
+    height:100dvh;
+    background:rgba(0,0,0,.75);
+    display:none;
+    align-items:center;
+    justify-content:center;
+    overflow:hidden;
+    z-index:9999;
+}
+.carta-contenido{
+    position: relative;
+    background: white;
+    width: 90%;
+    max-width: 550px;
+    max-height: 85dvh;
+    padding: 35px;
+    border-radius: 25px;
+    box-shadow: 0 0 50px rgba(255,255,255,.4);
+    color: #000;
+    box-sizing: border-box;
+    overflow-y: auto;
+    overflow-x: hidden;
+    -webkit-overflow-scrolling: touch;
+    transform: translateZ(0);
+    backface-visibility: hidden;
+    will-change: transform;
+}
+
+.carta-contenido h2{
+    margin-top:0;
+    text-align:left;
+    color:#000;
+}
+
+.carta-contenido p{
+    text-align:left;
+    line-height:1.7;
+    font-size:17px;
+    margin-bottom:15px;
+    color:#000;
+}
+
+.carta-contenido b{
+    color:#000;
+}
+
+.cerrar{
+    margin-top:20px;
+    background:#ff2f6d;
+    color:white;
+    border:none;
+    padding:12px 25px;
+    border-radius:25px;
+    cursor:pointer;
+}
+</style>
+</head>
+
+<body>
+
+<div class="scene">
+<div class="center">
+
+<svg class="heart-svg" viewBox="0 0 512 512">
+<defs>
+<clipPath id="heartClip">
+<path d="
+M256 472
+C256 472 40 300 40 180
+C40 80 140 40 220 110
+C240 130 256 150 256 150
+C256 150 272 130 292 110
+C372 40 472 80 472 180
+C472 300 256 472 256 472 Z"/>
+</clipPath>
+</defs>
+
+<!-- IMÁGENES (SE SUPERPONEN PERO SOLO UNA SE VE) -->
+<image class="slide" href="https://i.imgur.com/EoCt0dz.jpeg" width="512" height="512" clip-path="url(#heartClip)" style="animation-delay:0s"/>
+<image class="slide" href="https://i.imgur.com/B44TVwa.jpeg" width="500" height="612" clip-path="url(#heartClip)" style="animation-delay:4s"/>
+<image class="slide" href="https://i.imgur.com/EBUGSAl.jpeg" width="512" height="512" clip-path="url(#heartClip)" style="animation-delay:8s"/>
+  
+</svg>
+
+<button class="btn-carta" onclick="abrirCarta()">💌 tocar para leer carta</button>
+
+</div>
+</div>
+
+<div class="carta" id="carta">
+<div class="carta-contenido">
+
+<h2> Para: mi amorcito ❤️</h2>
+<p>
+Mi amor,
+</p>
+
+<p>
+Hoy quise escribirte porque hay muchas cosas que siento por ti y a veces no encuentro la forma de decirlas todas. 
+  Quiero que sepas lo importante que eres para mí y todo lo que significas en mi vida.
+</p>
+
+<p>
+Contigo entendí que amar también es estar, apoyar, escuchar y acompañarse, incluso cuando las cosas no son fáciles.
+  Gracias por cada momento, por cada palabra bonita, por hacerme sonreír y por quedarte conmigo aun cuando no todo es perfecto.
+</p>
+
+<p>
+Sin darte cuenta, haces que mis días sean mucho más bonitos, y eso es algo que valoro muchísimo. 
+  Me encanta compartir mi tiempo contigo, hablar de cualquier cosa y saber que siempre estás ahí.
+</p>
+
+<p>
+Sé que no siempre todo será fácil, pero también sé que contigo vale la pena seguir intentándolo. 
+  Quiero seguir creando recuerdos a tu lado, aprender de todo lo que vivimos y seguir creciendo juntos. 
+</p>
+
+<p>
+Solo quiero que nunca olvides cuánto te amo. Eres muy importante para mí, y si pudiera volver a elegir una y mil veces, siempre te volvería a elegir a ti. 
+  Gracias por existir, por ser tú y por hacer mi vida mucho más feliz.
+</p>
+
+<p>
+TE AMO MUCHÍSIMO ❤️
+</p>
+
+<p><b>Con todo mi amor,<br>
+Para ti 💖</b></p>
+
+<button class="cerrar" onclick="cerrarCarta()">Cerrar</button>
+
+</div>
+</div>
+
+<script>
+const scene = document.querySelector('.scene');
+
+/* ❤️ IMÁGENES (SOLO PEGAS LINKS DE IMGUR AQUÍ) */
+const imagenes = [
+    "https://i.imgur.com/EoCt0dz.jpeg",
+    "https://i.imgur.com/B44TVwa.jpeg",
+    "https://i.imgur.com/EBUGSAl.jpeg"
+];
+
+let i = 0;
+
+setInterval(() => {
+    document.getElementById("imgSlide")
+        .setAttribute("href", imagenes[i]);
+
+    i = (i + 1) % imagenes.length;
+}, 3000);
+
+
+/* ❤️ CORAZONES */
+function crearCorazon(){
+    const h = document.createElement('div');
+    h.className = 'floating-heart';
+    h.innerHTML = '❤️';
+    h.style.left = Math.random() * 100 + 'vw';
+    h.style.fontSize = (18 + Math.random() * 25) + 'px';
+    h.style.animationDuration = (6 + Math.random() * 6) + 's';
+    scene.appendChild(h);
+    setTimeout(() => h.remove(), 12000);
+}
+
+/* 💖 PALABRAS MEJORADAS */
+function crearPalabra(){
+
+    const palabras = [
+        'Te amo mucho, mi amor ❤️',
+        'Eres lo mejor que tengo 💕',
+        'Siempre estaré contigo 🤍',
+        'Te amaré por siempre 💍',
+        'Mi felicidad es junto a ti 😍',
+        'Te extraño, amor 🌹',
+        'No quiero perderte 🥺'
+    ];
+
+    const w = document.createElement('div');
+    w.className = 'word';
+
+    w.textContent = palabras[Math.floor(Math.random() * palabras.length)];
+
+    w.style.left = Math.random() * 85 + 'vw';
+    w.style.animationDuration = (7 + Math.random() * 5) + 's';
+
+    /* 💖 Más visibles */
+    w.style.fontSize = '16px';
+    w.style.fontWeight = 'bold';
+    w.style.color = '#fff';
+
+    w.style.padding = '15px 20px';
+    w.style.borderRadius = '22px';
+
+    /* Fondo oscuro semitransparente */
+    w.style.background = 'rgba(0,0,0,0.40)';
+
+    /* Borde blanco */
+    w.style.border = '3px solid rgba(255,255,255,0.8)';
+
+    /* Sombra para resaltar */
+    w.style.boxShadow = '0 0 25px rgba(255,255,255,0.8)';
+
+    /* Sombra del texto */
+    w.style.textShadow = `
+        3px 3px 8px rgba(0,0,0,0.8),
+        0 0 15px rgba(255,255,255,0.8)
+    `;
+
+    scene.appendChild(w);
+    setTimeout(() => w.remove(), 12000);
+}
+
+const intervaloCorazones = setInterval(crearCorazon, 400);
+const intervaloPalabras = setInterval(crearPalabra, 900);
+
+
+/* 💌 CARTA */
+function abrirCarta(){
+    document.getElementById('carta').style.display = 'flex';
+}
+
+function cerrarCarta(){
+    document.getElementById('carta').style.display = 'none';
+}
+</script>
+
+</body>
+</html>
